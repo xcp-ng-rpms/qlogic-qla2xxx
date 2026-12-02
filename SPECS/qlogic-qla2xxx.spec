@@ -6,6 +6,7 @@
 %define vendor_name Qlogic
 %define vendor_label qlogic
 %define driver_name qla2xxx
+%define dist .1
 
 %if %undefined module_dir
 %define module_dir updates
@@ -25,6 +26,7 @@ Release: %{?xsrel}%{?dist}
 License: GPL
 Source0: qlogic-qla2xxx-10.02.13.00_k.tar.gz
 Patch0: fix-livepatching.patch
+Patch1: 0001-scsi-qla2xxx-Validate-sp-before-freeing-associated-m.patch
 
 BuildRequires: gcc
 BuildRequires: kernel-devel
@@ -71,6 +73,9 @@ find %{buildroot}/lib/modules/%{kernel_version} -name "*.ko" -type f | xargs chm
 %{?_cov_results_package}
 
 %changelog
+
+* Wed Dec 02 2026 Yann Sionneau <yann.sionneau@vates.tech> - 10.02.13.00_k-1.1
+- Fix possible NULL pointer crash by backporting upstream b6df15aec8c3441357d4da0eaf4339eb20f5999f
 
 * Thu Feb 20 2025 Stephen Cheng <stephen.cheng@cloud.com> - 10.02.13.00_k-1
 - CP-53545: Upgrade qla2xxx driver to version 10.02.13.00_k
