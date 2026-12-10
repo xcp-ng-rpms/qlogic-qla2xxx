@@ -21,10 +21,13 @@
 Summary: %{vendor_name} %{driver_name} device drivers
 Name: %{vendor_label}-%{driver_name}
 Version: 10.02.13.00_k
-Release: %{?xsrel}.0.kernelpreview.1%{?dist}
+Release: %{?xsrel}.1.0.kernelpreview.1%{?dist}
 License: GPL
 Source0: qlogic-qla2xxx-10.02.13.00_k.tar.gz
 Patch0: fix-livepatching.patch
+# Origin: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=b6df15aec8c3441357d4da0eaf4339eb20f5999f
+# Note that this fix is already applied in qlogic-qla2xxx-alt
+Patch1: 0001-scsi-qla2xxx-Validate-sp-before-freeing-associated-m.patch
 
 BuildRequires: gcc
 BuildRequires: kernel-devel >= 4.19.325-cip137.8.0.46.16
@@ -71,9 +74,15 @@ find %{buildroot}/lib/modules/%{kernel_version} -name "*.ko" -type f | xargs chm
 %{?_cov_results_package}
 
 %changelog
+
+* Thu Dec 10 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 10.02.13.00_k-1.1.0.kernelpreview.1
+- Sync with 10.02.13.00_k-1.1
+- **Upstream Changelog**:
+  * Wed Dec 02 2026 Yann Sionneau <yann.sionneau@vates.tech> - 10.02.13.00_k-1.1
+  - Fix possible NULL pointer crash by backporting upstream b6df15aec8c3441357d4da0eaf4339eb20f5999f
+
 * Mon Nov 16 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 10.02.13.00_k-1.0.kernelpreview.1
 - Rebuild for kernel v4.19.325-cip137
-
 
 * Thu Feb 20 2025 Stephen Cheng <stephen.cheng@cloud.com> - 10.02.13.00_k-1
 - CP-53545: Upgrade qla2xxx driver to version 10.02.13.00_k
